@@ -31,7 +31,12 @@ Task070*
 !Docker/input/.gitkeep
 !Docker/output/.gitkeep
 docker_go.sh
-output/plans.pkl
-output/prediction_time.txt
-output/plans.pkl
 CaPTk_*
+# Claude Code project guidance
+CLAUDE.md
+logs/*
+Docker/input/*
+Docker/output/*
+!ModalityDropout_nnUnet/docker-compose-alternatives/input/.gitkeep
+!ModalityDropout_nnUnet/docker-compose-alternatives/output/.gitkeep
+TODO.md

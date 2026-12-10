@@ -48,14 +48,14 @@ input/
 
 ## STEP 2: Usage
 
+For step-by-step instructions, see the [Docker guide](Docker/README.md). The two less-used compose files (4-sequence and T1CE-and-T2-or-FLAIR) are in [ModalityDropout_nnUnet/docker-compose-alternatives/](ModalityDropout_nnUnet/docker-compose-alternatives/README.md), which has its own guide.
+
 1. [Install Docker](https://docs.docker.com/engine/install/)
 2. Put your pre-processed files in the `Docker/input/` folder of this repository. The `Docker/` folder is laid out as:
 
     ```
     Docker/
-        docker-compose_4seq_FL-T1-T1CE-T2_tumor-subregions.yml
         docker-compose_T2-or-FLAIR_whole-tumor.yml
-        docker-compose_T1CE-and-T2-or-FLAIR_enhancing-tumor.yml
         input/      <- put your files here
             sub001_FL.nii.gz
             sub001_T1.nii.gz
@@ -79,7 +79,7 @@ input/
     docker compose -f docker-compose_T2-or-FLAIR_whole-tumor.yml up
     ```
 
-It takes about an hour to fully process a single subject's data (depending on your machine specs). Model predictions are stored in `Docker/output/`.
+It takes about an hour to fully process a single subject's data (depending on your machine specs). Model predictions are stored in `Docker/output/`. For the 4-sequence and T1CE-and-T2-or-FLAIR compose files, run them from [ModalityDropout_nnUnet/docker-compose-alternatives/](ModalityDropout_nnUnet/docker-compose-alternatives/README.md) instead, as described in that folder's guide.
 
 The segmentation labels for the multi-parametric model are described below:
 1. Enhancing tumor (ET; label 1): Areas with enhancement (brightness) on contrast-enhanced T1 sequences (T1C) as compared to pre-contrast T1 (T1N) sequences. In case of mild enhancement, checking the signal intensity of normal brain structure can be helpful.
