@@ -1,0 +1,24 @@
+batchgeneratorsv2 (modified copy)
+
+This folder contains a modified copy of batchgeneratorsv2
+(https://github.com/MIC-DKFZ/batchgeneratorsv2), version 0.2.1.
+
+Copyright 2019 Division of Medical Image Computing, German Cancer Research
+Center (DKFZ), Heidelberg, Germany.
+
+batchgeneratorsv2 is licensed under the Apache License, Version 2.0. The full
+license text is in the LICENSE file in this folder.
+
+Changes made for the peds-brain-auto-seg-public project:
+
+Added files (not part of batchgeneratorsv2):
+  batchgeneratorsv2/transforms/custom/missing_modality_transform.py
+  batchgeneratorsv2/transforms/custom/missing_modality_transform_per_image.py
+  batchgeneratorsv2/transforms/custom/missing_modality_transform_per_image_full.py
+  Transforms that randomly set MRI channels to zero (modality dropout).
+
+batchgeneratorsv2/transforms/utils/nnunet_masking.py is copied unchanged from
+the batchgeneratorsv2 0.2.1 release; nnU-Net requires it.
+
+No original batchgeneratorsv2 files were modified. All other files are from the
+batchgeneratorsv2 GitHub repository.

@@ -25,8 +25,11 @@ config.json.back
 *.nii.gz
 nnUNet_*
 Task070*
-input/
-output/
+**/input/*
+**/output/*
+**/input_renamed/
+!Docker/input/.gitkeep
+!Docker/output/.gitkeep
 docker_go.sh
 output/plans.pkl
 output/prediction_time.txt
