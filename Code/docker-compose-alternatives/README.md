@@ -24,7 +24,7 @@ Put your pre-processed files in `input/`. Do not put them in subfolders.
 If you delete these folders, recreate them in this folder before you run a compose file:
 
 ```bash
-cd ModalityDropout_nnUnet/docker-compose-alternatives
+cd Code/docker-compose-alternatives
 mkdir -p input output
 ```
 

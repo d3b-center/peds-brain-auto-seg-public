@@ -7,11 +7,6 @@ Based on the provided input image sequences per patient,
 2) T2w-FLAIR or T2w inputs will output a single prediction file with whole brain tumor segmentation.
 3) T1w post-contrast and either T2w-FLAIR or T2w inputs will output a single prediction file with enhancing brain tumor segmentation.
 
-If you use this tool in your work, please cite the following reference accordingly:
-
-1. Gandhi DB, Khalili N, Familiar AM, Gottipati A, Khalili N, Tu W, Haldar S, Anderson H, Viswanathan K, Storm PB, Ware JB, Resnick A, Vossough A, Nabavizadeh A, Fathi Kazerooni A. Automated pediatric brain tumor imaging assessment tool from CBTN: Enhancing suprasellar region inclusion and managing limited data with deep learning. Neurooncol Adv. 2024 Dec 12;6(1):vdae190. doi: 10.1093/noajnl/vdae190. PMID: 39717438; PMCID: PMC11664259.
-2. Arastoo Vossough, Nastaran Khalili, Ariana M. Familiar, Deep Gandhi, Karthik Viswanathan, Wenxin Tu, Debanjan Haldar, Sina Bagheri, Hannah Anderson, Shuvanjan Haldar, Phillip B. Storm, Adam Resnick, Jeffrey B. Ware, Ali Nabavizadeh, Anahita Fathi Kazerooni, "Training and Comparison of nnU-Net and DeepMedic Methods for Autosegmentation of Pediatric Brain Tumors", https://arxiv.org/abs/2401.08404
-
 ## STEP 1: Prepare the input files
 
 The multi-parametric model requires 4 images per subject (T2w-FLAIR, T1w, T1w post-contrast, T2w).
@@ -48,7 +43,7 @@ input/
 
 ## STEP 2: Usage
 
-For step-by-step instructions, see the [Docker guide](Docker/README.md). The two less-used compose files (4-sequence and T1CE-and-T2-or-FLAIR) are in [ModalityDropout_nnUnet/docker-compose-alternatives/](ModalityDropout_nnUnet/docker-compose-alternatives/README.md), which has its own guide.
+For step-by-step instructions, see the [Docker guide](Docker/README.md). The two less-used compose files (4-sequence and T1CE-and-T2-or-FLAIR) are in [Code/docker-compose-alternatives/](Code/docker-compose-alternatives/README.md), which has its own guide.
 
 1. [Install Docker](https://docs.docker.com/engine/install/)
 2. Put your pre-processed files in the `Docker/input/` folder of this repository. The `Docker/` folder is laid out as:
@@ -79,7 +74,7 @@ For step-by-step instructions, see the [Docker guide](Docker/README.md). The two
     docker compose -f docker-compose_T2-or-FLAIR_whole-tumor.yml up
     ```
 
-It takes about an hour to fully process a single subject's data (depending on your machine specs). Model predictions are stored in `Docker/output/`. For the 4-sequence and T1CE-and-T2-or-FLAIR compose files, run them from [ModalityDropout_nnUnet/docker-compose-alternatives/](ModalityDropout_nnUnet/docker-compose-alternatives/README.md) instead, as described in that folder's guide.
+It takes about an hour to fully process a single subject's data (depending on your machine specs). Model predictions are stored in `Docker/output/`. For the 4-sequence and T1CE-and-T2-or-FLAIR compose files, run them from [Code/docker-compose-alternatives/](Code/docker-compose-alternatives/README.md) instead, as described in that folder's guide.
 
 The segmentation labels for the multi-parametric model are described below:
 1. Enhancing tumor (ET; label 1): Areas with enhancement (brightness) on contrast-enhanced T1 sequences (T1C) as compared to pre-contrast T1 (T1N) sequences. In case of mild enhancement, checking the signal intensity of normal brain structure can be helpful.
@@ -89,6 +84,10 @@ The segmentation labels for the multi-parametric model are described below:
 3. Cystic component (CC; label 3): Typically appearing with hyperintense signal (very bright) on T2W sequences and hypointense signal (dark) on T1C sequences. The cystic portion should be within the tumor, either centrally or peripherally (as compared to ED which is peritumoral). The brightness of CC is here defined as comparable or close to cerebrospinal fluid (CSF).
 
 4. Peritumoral edema (ED; label 4): Abnormal hyperintense signal (very bright) on T2F sequences. ED is finger-like spreading that preserves underlying brain structure and surrounds the tumor.
+
+## Running on an HPC cluster with Singularity
+
+If your cluster provides Singularity or Apptainer instead of Docker, follow [Running on an HPC cluster with Singularity](Docker/README.md#running-on-an-hpc-cluster-with-singularity) in the Docker guide. It covers converting the images to `.sif` files, running them, and submitting Slurm jobs.
 
 ## Results - Model performance on different pediatric brain tumor histologies
 1. Multi-parametric model:

@@ -11,7 +11,7 @@ Everything else, including the `documentation/` folder, comes unchanged from nnU
 
 ## Installation
 
-From the `ModalityDropout_nnUnet/` folder:
+From the `Code/` folder:
 
 ```bash
 pip install -e nnUNet

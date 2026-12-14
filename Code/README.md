@@ -7,7 +7,7 @@ Paper: Chrysochoou, D., Gandhi, D.B., Adib, S. et al. *npj Precision Oncology* (
 ## Repository layout
 
 ```
-ModalityDropout_nnUnet/
+Code/
 ├── environment.yml        # conda environment
 ├── dataset.json           # example nnU-Net dataset.json
 ├── nnUNet/                # nnU-Net v2 with the modality dropout trainers added (see nnUNet/readme.md)
@@ -23,7 +23,7 @@ ModalityDropout_nnUnet/
 
 ```bash
 git clone https://github.com/d3b-center/peds-brain-auto-seg-public.git
-cd peds-brain-auto-seg-public/ModalityDropout_nnUnet
+cd peds-brain-auto-seg-public/Code
 conda env create -f environment.yml
 conda activate drp_nnUNet
 pip install -e nnUNet

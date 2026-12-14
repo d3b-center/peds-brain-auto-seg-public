@@ -18,7 +18,7 @@ The segmentation labels are never changed by these transforms.
 
 ## Installation
 
-From the `ModalityDropout_nnUnet/` folder:
+From the `Code/` folder:
 
 ```bash
 pip install -e batchgeneratorsv2

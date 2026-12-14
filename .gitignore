@@ -37,6 +37,11 @@ CLAUDE.md
 logs/*
 Docker/input/*
 Docker/output/*
-!ModalityDropout_nnUnet/docker-compose-alternatives/input/.gitkeep
-!ModalityDropout_nnUnet/docker-compose-alternatives/output/.gitkeep
+!Code/docker-compose-alternatives/input/.gitkeep
+!Code/docker-compose-alternatives/output/.gitkeep
 TODO.md
+containers
+logs
+Code/scripts/preprocess/temp_preprocess.sh
+Code/scripts/**/temp_*
+Code/scripts/train/temp_train_nnUNet_dropout_p0.sh
