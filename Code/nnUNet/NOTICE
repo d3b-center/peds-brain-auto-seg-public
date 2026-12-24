@@ -1,0 +1,27 @@
+nnU-Net (modified copy)
+
+This folder contains a modified copy of nnU-Net v2
+(https://github.com/MIC-DKFZ/nnUNet), version 2.5.2.
+
+Copyright 2019 Division of Medical Image Computing, German Cancer Research
+Center (DKFZ), Heidelberg, Germany.
+
+nnU-Net is licensed under the Apache License, Version 2.0. The full license
+text is in the LICENSE file in this folder. The license applies to the
+original nnU-Net code and to the modified file listed below.
+
+Changes made for the peds-brain-auto-seg-public project:
+
+Added files (not part of nnU-Net):
+  nnunetv2/training/nnUNetTrainer/nnUNetTrainerDropout.py
+  nnunetv2/training/nnUNetTrainer/nnUNetTrainerDropout_p*.py
+  nnunetv2/training/nnUNetTrainer/nnUNetTrainerDropout_full_p40.py
+  Trainers that add modality dropout to the nnU-Net training augmentation.
+
+Modified files:
+  nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py
+  GradScaler is imported from `torch` instead of `torch.cuda.amp`, for
+  compatibility with newer PyTorch versions. The file carries a notice
+  stating this change.
+
+All other files are unchanged from the nnU-Net GitHub repository.

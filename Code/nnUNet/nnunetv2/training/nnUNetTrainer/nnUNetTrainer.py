@@ -1,3 +1,11 @@
+# Copyright 2019 Division of Medical Image Computing, German Cancer Research Center (DKFZ), Heidelberg, Germany
+# Licensed under the Apache License, Version 2.0 (see nnUNet/LICENSE).
+#
+# MODIFIED for the peds-brain-auto-seg-public project (Code):
+#   - GradScaler is imported from `torch` instead of `torch.cuda.amp` and created
+#     with GradScaler("cuda"), for compatibility with newer PyTorch versions.
+# See nnUNet/NOTICE for the full list of changes to nnU-Net in this repository.
+
 import inspect
 import multiprocessing
 import os
